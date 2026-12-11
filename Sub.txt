@@ -1,0 +1,33 @@
+// Вместо const PREMIUM_SERVERS = [...] используйте это:
+let PREMIUM_SERVERS = [];
+
+async function loadServersFromGithub() {
+  try {
+    // Замените ссылку на вашу Raw-ссылку
+    const url = 'https://raw.githubusercontent.com/ВАШ_НИК/ВАШ_РЕПО/main/sub.txt';
+    const response = await fetch(url);
+    const text = await response.text();
+    
+    // Простейший парсер (если это JSON-строки или список ссылок)
+    // Если у вас формат VLESS, вам нужно будет распарсить каждую строку.
+    const lines = text.split('\n').filter(line => line.trim() !== '');
+    
+    PREMIUM_SERVERS = lines.map((line, index) => {
+        // Пример: парсим название из комментария или ссылки
+        return {
+            id: 'prem-' + index,
+            flag: '🌍',
+            name: 'Сервер ' + (index + 1),
+            ping: '-- ms',
+            config: { raw: line }
+        };
+    });
+    
+    PREMIUM_SERVERS(); // Перерисовать список
+  } catch (e) {
+    console.error("Ошибка загрузки серверов:", e);
+  }
+}
+
+// Вызовите эту функцию при запуске приложения
+loadServersFromGithub();
